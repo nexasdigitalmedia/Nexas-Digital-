@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXAS DIGITAL Marketing Media | Digital Marketing for Nigerian Businesses</title>
+<meta name="description" content="NEXAS DIGITAL Marketing Media helps small businesses, startups and growing companies in Nigeria grow with digital marketing, social media management, graphic design, content creation and copywriting.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0A1B33; --navy-2:#102849; --gold:#C9A24B; --gold-soft:#E3C985;
+  --sky:#E9F2FB; --sky-2:#A9CBEA; --white:#fff; --ink:#1B2A41; --muted:#5A6B84;
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --sans:'Outfit',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:var(--sans);color:var(--ink);background:var(--white);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+section{padding:clamp(4.5rem,9vw,7.5rem) 0}
+h1,h2,h3{font-family:var(--serif);line-height:1.1;font-weight:600;letter-spacing:-.01em}
+h2{font-size:clamp(2.1rem,4.6vw,3.2rem);color:var(--navy);max-width:20ch}
+.lead{color:var(--muted);max-width:56ch;margin-top:1rem}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.9rem 1.6rem;border-radius:999px;font-weight:500;font-size:.98rem;border:1.5px solid transparent;cursor:pointer;font-family:inherit;transition:transform .25s,background .25s,color .25s,border-color .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:var(--gold);color:var(--navy)}
+.btn-gold:hover{background:var(--gold-soft)}
+.btn-line{border-color:rgba(255,255,255,.4);color:var(--white)}
+.btn-line:hover{border-color:var(--gold);color:var(--gold-soft)}
+
+/* Nav */
+header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,box-shadow .3s}
+header.solid{background:rgba(10,27,51,.96);backdrop-filter:blur(8px);box-shadow:0 1px 0 rgba(201,162,75,.25)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font-family:var(--serif);font-size:1.5rem;font-weight:700;color:var(--white);letter-spacing:.04em}
+.logo span{color:var(--gold)}
+.menu{display:flex;gap:2rem;list-style:none;align-items:center}
+.menu a{color:rgba(255,255,255,.82);font-size:.95rem;transition:color .2s}
+.menu a:hover,.menu a.active{color:var(--gold-soft)}
+.menu .btn{padding:.55rem 1.2rem;color:var(--navy)}
+.menu .btn:hover{color:var(--navy)}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
+.burger span{display:block;width:24px;height:2px;background:var(--white);margin:5px auto;transition:transform .3s,opacity .3s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* Hero */
+.hero{background:radial-gradient(1200px 600px at 85% 20%,var(--navy-2),var(--navy) 70%);color:var(--white);min-height:100svh;display:flex;align-items:center;padding:7rem 0 5rem;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+.hero h1{font-size:clamp(2.8rem,6.4vw,5rem);font-weight:600}
+.hero p{color:rgba(255,255,255,.78);max-width:46ch;margin:1.5rem 0 2.2rem;font-size:1.1rem;font-weight:300}
+.hero .cta{display:flex;flex-wrap:wrap;gap:1rem}
+.growth{width:100%;height:auto}
+.growth .grid{stroke:rgba(169,203,234,.18);stroke-width:1}
+.growth .line{fill:none;stroke:var(--gold);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1200;stroke-dashoffset:1200;animation:draw 2.6s .4s cubic-bezier(.4,0,.2,1) forwards}
+.growth .area{fill:url(#fade);opacity:0;animation:show 1.2s 2.2s forwards}
+.growth .dot{fill:var(--gold-soft);opacity:0;animation:show .6s 2.8s forwards}
+.growth .halo{fill:none;stroke:var(--gold);opacity:0;transform-origin:520px 56px;animation:pulse 2.4s 3s infinite}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes show{to{opacity:1}}
+@keyframes pulse{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(2.6)}}
+
+/* About */
+.about{background:var(--white)}
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,5rem);align-items:start}
+.about p+p{margin-top:1rem}
+.about .text p{color:var(--muted)}
+.rule{width:56px;height:3px;background:var(--gold);margin:1.4rem 0}
+
+/* Services */
+.services{background:var(--sky)}
+.svc-list{margin-top:3rem;border-top:1px solid rgba(10,27,51,.15)}
+.svc{display:grid;grid-template-columns:minmax(200px,.8fr) 1.6fr;gap:1.5rem;padding:1.8rem 1rem;border-bottom:1px solid rgba(10,27,51,.15);transition:background .3s,padding-left .3s}
+.svc:hover{background:var(--white);padding-left:1.8rem}
+.svc h3{font-size:1.8rem;color:var(--navy)}
+.svc p{color:var(--muted);max-width:60ch}
+
+/* Why */
+.why{background:var(--navy);color:var(--white)}
+.why h2{color:var(--white)}
+.why .lead{color:rgba(255,255,255,.7)}
+.why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2.5rem 4rem;margin-top:3.2rem}
+.why-item{border-left:2px solid var(--gold);padding-left:1.4rem}
+.why-item h3{font-size:1.55rem;color:var(--gold-soft);margin-bottom:.4rem}
+.why-item p{color:rgba(255,255,255,.75);font-size:.98rem}
+
+/* Approach */
+.steps{margin-top:3.2rem;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;position:relative;counter-reset:s}
+.step{position:relative;padding-top:3.4rem}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:0;left:0;width:2.6rem;height:2.6rem;border-radius:50%;background:var(--navy);color:var(--gold-soft);display:grid;place-items:center;font-family:var(--serif);font-size:1.4rem;font-weight:700}
+.step::after{content:"";position:absolute;top:1.3rem;left:3.2rem;right:-1.5rem;height:1px;background:linear-gradient(90deg,var(--gold),var(--sky-2))}
+.step:last-child::after{display:none}
+.step h3{font-size:1.5rem;color:var(--navy);margin-bottom:.4rem}
+.step p{color:var(--muted);font-size:.97rem}
+
+/* Contact */
+.contact{background:linear-gradient(180deg,var(--sky),#fff 140%)}
+.contact .box{background:var(--navy);color:var(--white);border-radius:28px;padding:clamp(2rem,6vw,4.5rem);display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;box-shadow:0 30px 60px -30px rgba(10,27,51,.5)}
+.contact h2{color:var(--white)}
+.contact .box p{color:rgba(255,255,255,.75);margin-top:1rem}
+.contact-phone a{color:var(--gold-soft);text-decoration:underline;text-underline-offset:3px}
+.contact-phone a:hover{color:var(--white)}
+.contact .btn{margin-top:1.8rem}
+form{display:grid;gap:.9rem}
+label{font-size:.88rem;color:var(--sky-2)}
+input,textarea{width:100%;margin-top:.3rem;padding:.8rem 1rem;border-radius:12px;border:1px solid rgba(169,203,234,.35);background:rgba(255,255,255,.07);color:var(--white);font:inherit}
+input::placeholder,textarea::placeholder{color:rgba(255,255,255,.4)}
+input:focus,textarea:focus{outline:none;border-color:var(--gold)}
+textarea{min-height:110px;resize:vertical}
+form .btn{margin-top:.4rem;justify-content:center}
+.wa-icon{width:20px;height:20px;fill:currentColor}
+
+footer{background:var(--navy);color:rgba(255,255,255,.6);padding:2rem 0;font-size:.9rem;text-align:center;border-top:1px solid rgba(201,162,75,.25)}
+
+/* Reveal (used on section headings and lists only) */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .burger{display:block}
+  .menu{position:fixed;inset:72px 0 auto 0;flex-direction:column;gap:0;background:var(--navy);padding:.5rem 1.5rem 1.5rem;max-height:0;overflow:hidden;visibility:hidden;transition:max-height .4s,visibility .4s;align-items:stretch}
+  .menu.open{max-height:480px;visibility:visible;border-bottom:1px solid rgba(201,162,75,.3)}
+  .menu li{border-bottom:1px solid rgba(255,255,255,.08)}
+  .menu a{display:block;padding:1rem 0}
+  .menu li:last-child{border:0;padding-top:1rem}
+  .menu .btn{justify-content:center}
+  .hero .wrap,.about .wrap,.contact .box{grid-template-columns:1fr}
+  .hero{min-height:auto}
+  .growth{max-width:480px}
+  .svc{grid-template-columns:1fr;gap:.5rem}
+  .why-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr;gap:2.5rem 1.5rem}
+  .step::after{display:none}
+}
+@media(max-width:520px){
+  body{font-size:16px}
+  .steps{grid-template-columns:1fr}
+  .hero .cta .btn{width:100%;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+  .growth .line{stroke-dashoffset:0}.growth .area,.growth .dot{opacity:1}
+}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap nav">
+    <a href="#home" class="logo" aria-label="NEXAS DIGITAL Marketing Media, home">NEXAS<span>.</span> DIGITAL</a>
+    <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <ul class="menu" id="menu">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#why">Why Nexas</a></li>
+      <li><a href="#approach">Our approach</a></li>
+      <li><a href="#contact" class="btn btn-gold">Contact us</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="wrap">
+    <div>
+      <h1>Marketing that gives your business room to grow.</h1>
+      <p>NEXAS DIGITAL Marketing Media helps small businesses, startups and growing companies in Nigeria get noticed online, look professional and win loyal customers.</p>
+      <div class="cta">
+        <a class="btn btn-gold js-wa" href="#" target="_blank" rel="noopener">Chat with us on WhatsApp</a>
+        <a class="btn btn-line" href="#services">See our services</a>
+      </div>
+    </div>
+    <svg class="growth" viewBox="0 0 560 380" role="img" aria-label="Decorative line rising upward, representing business growth">
+      <defs>
+        <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9A24B" stop-opacity=".28"/><stop offset="1" stop-color="#C9A24B" stop-opacity="0"/></linearGradient>
+      </defs>
+      <g class="grid"><line x1="20" y1="60" x2="540" y2="60"/><line x1="20" y1="140" x2="540" y2="140"/><line x1="20" y1="220" x2="540" y2="220"/><line x1="20" y1="300" x2="540" y2="300"/><line x1="20" y1="340" x2="540" y2="340"/></g>
+      <path class="area" d="M30 320 C110 310 150 260 210 250 S300 270 350 190 S450 120 520 56 L520 340 L30 340Z"/>
+      <path class="line" d="M30 320 C110 310 150 260 210 250 S300 270 350 190 S450 120 520 56"/>
+      <circle class="halo" cx="520" cy="56" r="10"/>
+      <circle class="dot" cx="520" cy="56" r="7"/>
+    </svg>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="reveal">
+      <h2>A creative partner for ambitious Nigerian businesses.</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="text reveal">
+      <p>NEXAS DIGITAL Marketing Media is a digital marketing agency built for business owners who want a stronger online presence without the confusion.</p>
+      <p>We bring strategy, design and storytelling together so your brand looks credible, sounds clear and reaches the people most likely to buy from you.</p>
+      <p>Whether you are launching a startup or growing an established business, we work with you in plain language and focus on what moves your business forward.</p>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="reveal">
+      <h2>Everything your brand needs to be seen and remembered.</h2>
+      <p class="lead">Five services that work on their own or together as one complete marketing solution.</p>
+    </div>
+    <div class="svc-list reveal">
+      <article class="svc"><h3>Digital marketing</h3><p>Campaign planning and online promotion that put your offer in front of the right audience across the platforms where your customers spend time.</p></article>
+      <article class="svc"><h3>Social media management</h3><p>Consistent, on-brand posting, community engagement and page care, so your social accounts stay active and professional without taking up your time.</p></article>
+      <article class="svc"><h3>Graphic design</h3><p>Logos, flyers, social media graphics and brand materials with a polished look that builds trust at first glance.</p></article>
+      <article class="svc"><h3>Content creation</h3><p>Photos, videos and visual stories that show what your business does and give people a reason to follow, share and buy.</p></article>
+      <article class="svc"><h3>Copywriting</h3><p>Clear, persuasive words for captions, ads, websites and brand messaging that explain your value and invite action.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="reveal">
+      <h2>Why businesses choose Nexas.</h2>
+      <p class="lead">We keep things simple, professional and focused on your goals.</p>
+    </div>
+    <div class="why-grid reveal">
+      <div class="why-item"><h3>One team, every channel</h3><p>Strategy, design, content and copy under one roof, so your brand looks and sounds the same everywhere.</p></div>
+      <div class="why-item"><h3>Made for local businesses</h3><p>We understand the way Nigerian customers discover, trust and buy from brands, and we shape our work around it.</p></div>
+      <div class="why-item"><h3>Clear communication</h3><p>No jargon and no guesswork. You always know what we are doing, why we are doing it and what comes next.</p></div>
+      <div class="why-item"><h3>Elegant, professional work</h3><p>Every design and message is crafted with care, so your business looks as good as the service you deliver.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="approach" id="approach">
+  <div class="wrap">
+    <div class="reveal">
+      <h2>Our approach to helping your business grow.</h2>
+      <p class="lead">A simple four-step process that keeps your marketing focused and moving forward.</p>
+    </div>
+    <div class="steps reveal">
+      <div class="step"><h3>Listen</h3><p>We learn about your business, your customers and what you want to achieve.</p></div>
+      <div class="step"><h3>Plan</h3><p>We build a practical strategy and choose the services that fit your goals and budget.</p></div>
+      <div class="step"><h3>Create</h3><p>We design, write and produce content that reflects your brand and speaks to your audience.</p></div>
+      <div class="step"><h3>Improve</h3><p>We review how things are working and refine the plan so your marketing keeps getting better.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="box">
+      <div>
+        <h2>Let’s talk about your business.</h2>
+        <p>Tell us what you are working on. Message us on WhatsApp and we will reply to discuss how we can help.</p>
+        <p class="contact-phone">Call us: <a href="tel:+2349160337896">+234 916 033 7896</a></p>
+        <a class="btn btn-gold js-wa" href="#" target="_blank" rel="noopener">
+          Message us on WhatsApp
+        </a>
+      </div>
+      <form id="waForm">
+        <label>Your name<input name="name" placeholder="e.g. Amaka" required></label>
+        <label>Business name<input name="biz" placeholder="e.g. Amaka’s Kitchen"></label>
+        <label>How can we help?<textarea name="msg" placeholder="Tell us a little about your goals" required></textarea></label>
+        <button class="btn btn-gold" type="submit">Send via WhatsApp</button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">© <span id="yr"></span> NEXAS DIGITAL Marketing Media. All rights reserved.</div></footer>
+
+<script>
+/* ============ EDIT THESE ============ */
+const WHATSAPP_NUMBER = "2349160337896"; // Country code + number, no "+", spaces or leading 0. Example: 2348012345678
+const DEFAULT_MESSAGE = "Hello NEXAS DIGITAL, I would like to talk about marketing for my business.";
+/* ==================================== */
+
+const waLink = (text) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+document.querySelectorAll('.js-wa').forEach(a => a.href = waLink(DEFAULT_MESSAGE));
+
+document.getElementById('waForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const text = `Hello NEXAS DIGITAL, my name is ${f.get('name')}${f.get('biz') ? ' from ' + f.get('biz') : ''}.\n\n${f.get('msg')}`;
+  window.open(waLink(text), '_blank', 'noopener');
+});
+
+/* Mobile menu */
+const burger = document.querySelector('.burger'), menu = document.getElementById('menu');
+const setMenu = open => { menu.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); };
+burger.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+/* Header background + active link */
+const header = document.querySelector('header');
+const onScroll = () => header.classList.toggle('solid', window.scrollY > 40 || menu.classList.contains('open'));
+window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+const links = [...menu.querySelectorAll('a[href^="#"]:not(.btn)')];
+const spy = new IntersectionObserver(es => es.forEach(en => {
+  if (en.isIntersecting) links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + en.target.id));
+}), {rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('main section[id]').forEach(s => spy.observe(s));
+
+/* Reveal on scroll */
+const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), {threshold:.15});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
